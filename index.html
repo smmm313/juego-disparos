@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>?? DEFENSOR ESTELAR | 20 FUNCIONES COMPLETAS</title>
+    <style>
+        * {
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #020617 0%, #0a0f2a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px 20px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 56px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+            width: fit-content;
+            max-width: 96vw;
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto;
+            border-radius: 28px;
+            box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.4), 0 14px 28px black;
+            cursor: crosshair;
+            background: #010015;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 20px;
+            background: #0a0e1cd9;
+            backdrop-filter: blur(8px);
+            padding: 6px 24px;
+            border-radius: 80px;
+            border: 1px solid #2dd4bf;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.5);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stats {
+            display: flex;
+            gap: 32px;
+            font-weight: bold;
+            text-shadow: 0 0 5px cyan;
+        }
+
+        .stats span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f0f9ff, #7dd3fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .stats label {
+            color: #b9f3ff;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-right: 8px;
+            text-transform: uppercase;
+        }
+
+        button {
+            background: #1e293b;
+            border: none;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 6px 26px;
+            border-radius: 60px;
+            color: #e0f2fe;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0f172a;
+            transition: 0.07s linear;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #0f172a;
+        }
+
+        .controls-hint {
+            font-size: 0.75rem;
+            color: #a5c9ff;
+            background: #03060e80;
+            padding: 6px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .controls-hint kbd {
+            background: #000000aa;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-weight: bold;
+            color: #7effe6;
+            margin: 0 4px;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; text-shadow: 0 0 0 cyan; }
+            100% { opacity: 1; text-shadow: 0 0 6px cyan; }
+        }
+        
+        .start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            font-family: monospace;
+            backdrop-filter: blur(6px);
+        }
+        .start-menu {
+            background: #0f172ad9;
+            padding: 40px;
+            border-radius: 48px;
+            text-align: center;
+            border: 2px solid cyan;
+            box-shadow: 0 0 30px cyan;
+            animation: fadeIn 0.5s;
+        }
+        .start-menu h1 {
+            color: #7df9ff;
+            font-size: 3rem;
+            margin: 0 0 10px;
+        }
+        .start-menu p {
+            color: #ddd;
+            font-size: 1.2rem;
+        }
+        .start-btn {
+            background: #2dd4bf;
+            color: black;
+            font-size: 1.8rem;
+            padding: 12px 32px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9);}
+            to { opacity: 1; transform: scale(1);}
+        }
+    </style>
+</head>
+<body>
+<div>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="950" height="680"></canvas>
+
+        <div class="info-panel">
+            <div class="stats">
+                <div><label>?? PUNTOS</label> <span id="scoreValue">0</span></div>
+                <div><label>?? VIDAS</label> <span id="livesValue">3</span></div>
+                <div><label>? COMBO</label> <span id="comboValue">x1</span></div>
+                <div><label>??? ESCUDO</label> <span id="shieldValue">0</span></div>
+                <div><label>?? RÉCORD</label> <span id="highScoreValue">0</span></div>
+                <div><label>?? MEDALLA</label> <span id="medalValue">-</span></div>
+            </div>
+            <button id="resetButton">?? REINICIAR</button>
+        </div>
+        <div class="controls-hint">
+            <span>??? <kbd>Mouse</kbd> mover | ?? <kbd>Click/Espacio</kbd> disparar</span>
+            <span>? <kbd>L/Click der.</kbd> LÁSER (cooldown 4s)</span>
+            <span>? <kbd>Power-ups:</kbd> ?? vida extra | ?? imán | ?? láser temporal</span>
+            <span>?? <kbd>Jefe</kbd> cada 800 pts | ?? <kbd>Oleadas</kbd> +10 enemigos</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        // ---------- CANVAS ----------
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const CW = 950, CH = 680;
+        canvas.width = CW;
+        canvas.height = CH;
+
+        // UI elements
+        const scoreSpan = document.getElementById('scoreValue');
+        const livesSpan = document.getElementById('livesValue');
+        const comboSpan = document.getElementById('comboValue');
+        const shieldSpan = document.getElementById('shieldValue');
+        const highScoreSpan = document.getElementById('highScoreValue');
+        const medalSpan = document.getElementById('medalValue');
+        const resetBtn = document.getElementById('resetButton');
+
+        // ---------- HIGH SCORE Y MEDALLAS ----------
+        let highScore = localStorage.getItem('spaceShooterHigh') ? parseInt(localStorage.getItem('spaceShooterHigh')) : 0;
+        highScoreSpan.innerText = highScore;
+        function updateHighScore() {
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('spaceShooterHigh', highScore);
+                highScoreSpan.innerText = highScore;
+            }
+            updateMedal();
+        }
+        function updateMedal() {
+            if (highScore >= 2000) medalSpan.innerText = "?? DIAMANTE";
+            else if (highScore >= 1000) medalSpan.innerText = "?? ORO";
+            else if (highScore >= 500) medalSpan.innerText = "?? PLATA";
+            else if (highScore >= 200) medalSpan.innerText = "?? BRONCE";
+            else medalSpan.innerText = "?? HIERRO";
+        }
+
+        // ---------- CONSTANTES ----------
+        const PLAYER_RADIUS = 19;
+        const ENEMY_RADIUS = 16;
+        const BULLET_RADIUS = 6;
+        const PLAYER_Y = CH - 48;
+        
+        // velocidades
+        const ENEMY_SPEED_NORMAL = 155;
+        const ENEMY_SPEED_FAST = 235;
+        const BULLET_SPEED = 540;
+        const ENEMY_BULLET_SPEED = 280;
+        
+        // cooldowns
+        const BASE_SHOOT_COOLDOWN = 190;
+        let currentShootCooldown = BASE_SHOOT_COOLDOWN;
+        
+        // power-ups
+        let doubleShotActive = false;
+        let doubleShotTimer = 0;
+        let rapidFireActive = false;
+        let rapidFireTimer = 0;
+        let shieldActive = false;
+        let shieldHits = 0;
+        let magnetActive = false;
+        let magnetTimer = 0;
+        
+        // combo
+        let comboCounter = 1;
+        let lastKillTime = 0;
+        const COMBO_WINDOW = 1500;
+        
+        // elementos dinámicos
+        let bullets = [];
+        let enemies = [];
+        let powerups = [];
+        let enemyBullets = [];
+        let explosions = [];
+        
+        // JEFE
+        let bossActive = false;
+        let boss = { x: CW/2, y: 80, hp: 20, maxHp: 20, radius: 30, width: 60, height: 40, shootTimer: 0 };
+        let bossSpawnScore = 800;
+        let lastBossSpawn = 0;
+        
+        // niveles y oleadas
+        let currentLevel = 1;
+        let levelThreshold = 500;
+        let waveCount = 0;
+        let enemiesKilledTotal = 0;
+        let waveBonusPending = false;
+        
+        // láser
+        let laserCooldown = 0;
+        const LASER_COOLDOWN_MAX = 4.0;
+        let laserActive = false;
+        let laserLine = { active: false, x: 0, y1: 0, y2: 0 };
+        
+        // regeneración de vida
+        let regenTimer = 0;
+        const REGEN_INTERVAL = 20.0;
+        
+        // sacudida de pantalla
+        let screenShake = 0;
+        
+        // estado juego
+        let gameActive = true;
+        let paused = false;
+        let score = 0;
+        let lives = 3;
+        let playerX = CW / 2;
+        
+        let lastShootTime = 0;
+        let invincibleTimer = 0;
+        let damageFlash = 0;
+        let enemySpawnTimer = 0;
+        let nextSpawnDelay = 0.75;
+        
+        let lastFrameTime = null;
+        let animationId = null;
+        
+        let gameStarted = false;
+        
+        // ---------- FUNCIONES NUEVAS ----------
+        function applyScreenShake(amount) {
+            screenShake = Math.min(screenShake + amount, 0.4);
+        }
+        
+        function shootLaser(nowTime) {
+            if (!gameActive || paused || !gameStarted) return false;
+            if (laserCooldown > 0) return false;
+            laserCooldown = LASER_COOLDOWN_MAX;
+            laserActive = true;
+            laserLine = { active: true, x: playerX, y1: PLAYER_Y - 20, y2: 0 };
+            let hitCount = 0;
+            for (let i = 0; i < enemies.length; i++) {
+                const e = enemies[i];
+                if (Math.abs(e.x - playerX) < 40 && e.y < PLAYER_Y) {
+                    if (e.type === 'tank') {
+                        e.hp = (e.hp || 2) - 1;
+                        if (e.hp <= 0) {
+                            let basePoints = 30;
+                            let finalPoints = basePoints * comboCounter;
+                            score += finalPoints;
+                            updateHighScore();
+                            tryDropPowerup(e.x, e.y);
+                            updateComboOnKill(nowTime);
+                            addExplosion(e.x, e.y);
+                            enemies.splice(i,1);
+                            i--;
+                            hitCount++;
+                            enemiesKilledTotal++;
+                            checkWaveBonus();
+                        }
+                    } else {
+                        let basePoints = (e.type === 'fast') ? 20 : 10;
+                        let finalPoints = basePoints * comboCounter;
+                        score += finalPoints;
+                        updateHighScore();
+                        tryDropPowerup(e.x, e.y);
+                        updateComboOnKill(nowTime);
+                        addExplosion(e.x, e.y);
+                        enemies.splice(i,1);
+                        i--;
+                        hitCount++;
+                        enemiesKilledTotal++;
+                        checkWaveBonus();
+                    }
+                }
+            }
+            if (bossActive && Math.abs(boss.x - playerX) < 50 && boss.y < PLAYER_Y) {
+                boss.hp -= 3;
+                addExplosion(boss.x, boss.y);
+                applyScreenShake(0.2);
+                if (boss.hp <= 0) {
+                    bossActive = false;
+                    let bossReward = 200 * comboCounter;
+                    score += bossReward;
+                    updateHighScore();
+                    addExplosion(boss.x, boss.y);
+                    for(let k=0;k<3;k++) tryDropPowerup(boss.x+ (Math.random()-0.5)*40, boss.y+20);
+                    updateComboOnKill(nowTime);
+                }
+            }
+            if (hitCount > 0) applyScreenShake(0.15);
+            return true;
+        }
+        
+        function checkWaveBonus() {
+            if (enemiesKilledTotal > 0 && enemiesKilledTotal % 10 === 0 && !waveBonusPending) {
+                waveBonusPending = true;
+                score += 50 * comboCounter;
+                updateHighScore();
+                addExplosion(CW/2, CH/2);
+                applyScreenShake(0.2);
+                waveBonusPending = false;
+            }
+        }
+        
+        function updateRegeneration(deltaSec) {
+            if (!gameActive) return;
+            if (lives < 3) {
+                regenTimer += deltaSec;
+                if (regenTimer >= REGEN_INTERVAL) {
+                    lives = Math.min(3, lives + 1);
+                    regenTimer = 0;
+                    updateUI();
+                    addExplosion(playerX, PLAYER_Y-15);
+                }
+            } else {
+                regenTimer = 0;
+            }
+        }
+        
+        function updateMagnet(deltaSec) {
+            if (magnetActive) {
+                magnetTimer -= deltaSec;
+                if (magnetTimer <= 0) magnetActive = false;
+                else {
+                    for (let p of powerups) {
+                        let dx = playerX - p.x;
+                        let dy = PLAYER_Y - p.y;
+                        let dist = Math.hypot(dx, dy);
+                        if (dist > 5) {
+                            let angle = Math.atan2(dy, dx);
+                            let speed = 300 * deltaSec;
+                            p.x += Math.cos(angle) * speed;
+                            p.y += Math.sin(angle) * speed;
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Enemigos especiales
+        class ZigzagEnemy {
+            constructor(x, y) {
+                this.x = x; this.y = y; this.radius = ENEMY_RADIUS;
+                this.type = 'zigzag';
+                this.speed = ENEMY_SPEED_NORMAL * 0.9;
+                this.angle = 0;
+                this.amp = 45;
+            }
+            update(deltaSec) {
+                this.angle += 4 * deltaSec;
+                this.x += Math.sin(this.angle) * this.amp * deltaSec;
+                this.y += this.speed * deltaSec;
+                this.x = Math.min(Math.max(this.x, ENEMY_RADIUS+5), CW-ENEMY_RADIUS-5);
+            }
+        }
+        
+        class TankEnemy {
+            constructor(x, y) {
+                this.x = x; this.y = y; this.radius = ENEMY_RADIUS+2;
+                this.type = 'tank';
+                this.speed = ENEMY_SPEED_NORMAL * 0.7;
+                this.hp = 3;
+            }
+            update(deltaSec) { this.y += this.speed * deltaSec; }
+        }
+        
+        function spawnEnemy() {
+            const margin = ENEMY_RADIUS + 8;
+            const randX = Math.random() * (CW - 2 * margin) + margin;
+            let r = Math.random();
+            if (r < 0.15 && !bossActive) {
+                let tank = new TankEnemy(randX, -ENEMY_RADIUS);
+                enemies.push(tank);
+            } else if (r < 0.3 && !bossActive) {
+                let zig = new ZigzagEnemy(randX, -ENEMY_RADIUS);
+                enemies.push(zig);
+            } else {
+                const isFast = Math.random() < (0.3 + (currentLevel-1)*0.05);
+                let speed = isFast ? ENEMY_SPEED_FAST + (currentLevel-1)*8 : ENEMY_SPEED_NORMAL + (currentLevel-1)*5;
+                enemies.push({
+                    x: randX, y: -ENEMY_RADIUS, radius: ENEMY_RADIUS,
+                    type: isFast ? 'fast' : 'normal',
+                    speed: Math.min(speed, 340)
+                });
+            }
+        }
+        
+        function tryDropPowerup(x, y) {
+            if (Math.random() < 0.28) {
+                let typeRand = Math.random();
+                if (typeRand < 0.3) typeRand = 'rapid';
+                else if (typeRand < 0.55) typeRand = 'double';
+                else if (typeRand < 0.75) typeRand = 'shield';
+                else if (typeRand < 0.88) typeRand = 'life';
+                else typeRand = 'magnet';
+                powerups.push({ x: x, y: y, type: typeRand, radius: 12 });
+            }
+        }
+        
+        function applyPowerup(type) {
+            if (type === 'rapid') { rapidFireActive = true; rapidFireTimer = 5.0; currentShootCooldown = BASE_SHOOT_COOLDOWN/2; }
+            else if (type === 'double') { doubleShotActive = true; doubleShotTimer = 5.0; }
+            else if (type === 'shield') { shieldActive = true; shieldHits = 1; }
+            else if (type === 'life') { lives = Math.min(5, lives+1); updateUI(); addExplosion(playerX, PLAYER_Y-15); }
+            else if (type === 'magnet') { magnetActive = true; magnetTimer = 6.0; }
+            updateUI();
+        }
+        
+        function bossShoot(nowTime) {
+            if (!bossActive) return;
+            if (boss.shootTimer <= 0) {
+                for (let i = -2; i <= 2; i++) {
+                    let angleOffset = i * 0.4;
+                    let dx = Math.sin(angleOffset) * 1.5;
+                    let dy = Math.cos(angleOffset) * 1.2;
+                    enemyBullets.push({
+                        x: boss.x, y: boss.y+15, radius: 6,
+                        vx: dx * ENEMY_BULLET_SPEED * 0.9,
+                        vy: dy * ENEMY_BULLET_SPEED
+                    });
+                }
+                boss.shootTimer = 1.2;
+            } else {
+                boss.shootTimer -= 1/60;
+            }
+        }
+        
+        function updateSpecialEnemies(deltaSec) {
+            for (let i=0; i<enemies.length; i++) {
+                const e = enemies[i];
+                if (e.type === 'zigzag') {
+                    e.update(deltaSec);
+                } else if (e.type === 'tank') {
+                    e.update(deltaSec);
+                } else {
+                    e.y += e.speed * deltaSec;
+                }
+            }
+        }
+        
+        function bulletHitEnemy(bullet, enemy, idxBullet, idxEnemy, nowTime) {
+            if (enemy.type === 'tank') {
+                enemy.hp--;
+                if (enemy.hp <= 0) {
+                    let basePoints = 30;
+                    let finalPoints = basePoints * comboCounter;
+                    score += finalPoints; updateHighScore();
+                    tryDropPowerup(enemy.x, enemy.y);
+                    updateComboOnKill(nowTime);
+                    addExplosion(enemy.x, enemy.y);
+                    enemies.splice(idxEnemy,1);
+                    enemiesKilledTotal++;
+                    checkWaveBonus();
+                }
+                bullets.splice(idxBullet,1);
+                return true;
+            } else {
+                let basePoints = (enemy.type === 'fast') ? 20 : 10;
+                let finalPoints = basePoints * comboCounter;
+                score += finalPoints; updateHighScore();
+                tryDropPowerup(enemy.x, enemy.y);
+                updateComboOnKill(nowTime);
+                addExplosion(enemy.x, enemy.y);
+                enemies.splice(idxEnemy,1);
+                bullets.splice(idxBullet,1);
+                enemiesKilledTotal++;
+                checkWaveBonus();
+                return true;
+            }
+        }
+        
+        // ---------- FUNCIONES EXISTENTES ----------
+        function updateUI() {
+            scoreSpan.innerText = score;
+            livesSpan.innerText = lives;
+            comboSpan.innerText = comboCounter > 1 ? `x${comboCounter}` : "x1";
+            shieldSpan.innerText = shieldActive ? (shieldHits > 0 ? shieldHits : 1) : 0;
+        }
+        
+        function resetGame() {
+            gameActive = true; paused = false;
+            score = 0; lives = 3; playerX = CW/2;
+            bullets = []; enemies = []; powerups = []; enemyBullets = []; explosions = [];
+            invincibleTimer = 0; doubleShotActive = false; rapidFireActive = false; shieldActive = false; magnetActive = false;
+            comboCounter = 1; lastKillTime = 0; currentShootCooldown = BASE_SHOOT_COOLDOWN;
+            lastShootTime = performance.now(); enemySpawnTimer = 0.25; nextSpawnDelay = 0.7;
+            bossActive = false; currentLevel = 1; damageFlash = 0; laserCooldown = 0; laserActive = false;
+            screenShake = 0; regenTimer = 0; enemiesKilledTotal = 0; waveBonusPending = false;
+            updateUI(); updateHighScore();
+        }
+        
+        function shoot(nowTime) {
+            if (!gameActive || paused || !gameStarted) return false;
+            let cd = rapidFireActive ? currentShootCooldown : BASE_SHOOT_COOLDOWN;
+            if (nowTime - lastShootTime >= cd) {
+                if (doubleShotActive) {
+                    bullets.push({ x: playerX - 8, y: PLAYER_Y - 9, radius: BULLET_RADIUS });
+                    bullets.push({ x: playerX + 8, y: PLAYER_Y - 9, radius: BULLET_RADIUS });
+                } else {
+                    bullets.push({ x: playerX, y: PLAYER_Y - 9, radius: BULLET_RADIUS });
+                }
+                lastShootTime = nowTime;
+                return true;
+            }
+            return false;
+        }
+        
+        function spawnBoss() {
+            if (bossActive) return;
+            bossActive = true;
+            boss = { x: CW/2, y: 85, hp: 20 + Math.floor(currentLevel * 2), maxHp: 20 + Math.floor(currentLevel * 2), radius: 28, width: 70, height: 50, shootTimer: 0 };
+            enemies = [];
+        }
+        
+        function updateComboOnKill(currentTime) {
+            if (lastKillTime === 0 || (currentTime - lastKillTime) <= COMBO_WINDOW) {
+                if (comboCounter < 3) comboCounter++;
+            } else comboCounter = 1;
+            lastKillTime = currentTime;
+            updateUI();
+        }
+        
+        function addExplosion(x, y) { explosions.push({ x: x, y: y, life: 0.4 }); }
+        
+        function damagePlayer() {
+            if (shieldActive && shieldHits > 0) { shieldHits--; if (shieldHits <= 0) shieldActive = false; updateUI(); return false; }
+            if (invincibleTimer <= 0 && gameActive) {
+                lives--; damageFlash = 0.3; updateUI();
+                if (lives <= 0) { gameActive = false; updateHighScore(); return true; }
+                else { invincibleTimer = 1.0; comboCounter = 1; lastKillTime = 0; updateUI(); }
+                return true;
+            }
+            return false;
+        }
+        
+        function updateGame(deltaSec, nowTimeMs) {
+            if (!gameActive || paused || !gameStarted) return;
+            
+            if (damageFlash > 0) damageFlash -= deltaSec;
+            let newLevel = 1 + Math.floor(score / levelThreshold);
+            if (newLevel > currentLevel) currentLevel = newLevel;
+            
+            if (!bossActive && score >= bossSpawnScore && (score - lastBossSpawn) >= bossSpawnScore) { spawnBoss(); lastBossSpawn = score; }
+            
+            for (let b of bullets) b.y -= BULLET_SPEED * deltaSec;
+            bullets = bullets.filter(b => b.y + b.radius > 0 && b.y - b.radius < CH);
+            
+            updateSpecialEnemies(deltaSec);
+            enemies = enemies.filter(e => e.y - e.radius < CH + 60);
+            
+            for (let p of powerups) p.y += 80 * deltaSec;
+            powerups = powerups.filter(p => p.y - p.radius < CH + 40);
+            
+            for (let eb of enemyBullets) { eb.x += eb.vx * deltaSec; eb.y += eb.vy * deltaSec; }
+            enemyBullets = enemyBullets.filter(eb => eb.x+eb.radius>0 && eb.x-eb.radius<CW && eb.y+eb.radius>0 && eb.y-eb.radius<CH);
+            
+            for (let i=bullets.length-1; i>=0; i--) {
+                const bullet = bullets[i];
+                let hit = false;
+                for (let j=0; j<enemies.length; j++) {
+                    const e = enemies[j];
+                    if (Math.hypot(bullet.x - e.x, bullet.y - e.y) < bullet.radius + e.radius) {
+                        bulletHitEnemy(bullet, e, i, j, nowTimeMs);
+                        hit = true; break;
+                    }
+                }
+                if (hit) continue;
+                if (bossActive && Math.hypot(bullet.x - boss.x, bullet.y - boss.y) < bullet.radius + boss.radius) {
+                    boss.hp--; addExplosion(boss.x + (Math.random()-0.5)*30, boss.y + (Math.random()-0.5)*20);
+                    bullets.splice(i,1);
+                    if (boss.hp <= 0) {
+                        bossActive = false;
+                        score += 200 * comboCounter; updateHighScore(); addExplosion(boss.x, boss.y);
+                        for(let k=0;k<3;k++) tryDropPowerup(boss.x+ (Math.random()-0.5)*40, boss.y+20);
+                        updateComboOnKill(nowTimeMs);
+                    }
+                }
+            }
+            
+            for (let i=0; i<powerups.length; i++) {
+                const p = powerups[i];
+                if (Math.hypot(playerX - p.x, PLAYER_Y - p.y) < PLAYER_RADIUS + p.radius) {
+                    applyPowerup(p.type);
+                    powerups.splice(i,1); i--;
+                }
+            }
+            updateMagnet(deltaSec);
+            
+            for (let i=0; i<enemyBullets.length; i++) {
+                if (Math.hypot(playerX - enemyBullets[i].x, PLAYER_Y - enemyBullets[i].y) < PLAYER_RADIUS + enemyBullets[i].radius) {
+                    damagePlayer(); enemyBullets.splice(i,1); i--; addExplosion(playerX, PLAYER_Y-10); applyScreenShake(0.1);
+                }
+            }
+            
+            for (let i=enemies.length-1; i>=0; i--) {
+                const e = enemies[i];
+                if (Math.hypot(playerX - e.x, PLAYER_Y - e.y) < PLAYER_RADIUS + e.radius) {
+                    damagePlayer(); enemies.splice(i,1); addExplosion(playerX, PLAYER_Y-5); applyScreenShake(0.12);
+                }
+            }
+            
+            if (bossActive && Math.hypot(playerX - boss.x, PLAYER_Y - boss.y) < PLAYER_RADIUS + boss.radius) {
+                damagePlayer(); addExplosion(playerX, PLAYER_Y-10); applyScreenShake(0.2);
+            }
+            
+            if (invincibleTimer > 0) invincibleTimer -= deltaSec;
+            if (laserCooldown > 0) { laserCooldown -= deltaSec; if (laserCooldown <= 0) laserActive = false; }
+            else laserActive = false;
+            
+            if (!bossActive) {
+                if (enemySpawnTimer <= 0) {
+                    spawnEnemy();
+                    let dynamicReduce = Math.min(0.4, score / 1800);
+                    let delay = Math.max(0.4, (Math.random() * 0.7 + 0.45) - dynamicReduce - (currentLevel-1)*0.03);
+                    nextSpawnDelay = delay; enemySpawnTimer = nextSpawnDelay;
+                } else enemySpawnTimer -= deltaSec;
+            }
+            
+            updatePowerupTimers(deltaSec);
+            checkComboTimeout(nowTimeMs);
+            updateRegeneration(deltaSec);
+            bossShoot(nowTimeMs);
+            
+            for (let i=0; i<explosions.length; i++) { explosions[i].life -= deltaSec; if (explosions[i].life <= 0) explosions.splice(i,1), i--; }
+            if (screenShake > 0) screenShake -= deltaSec * 2;
+        }
+        
+        function updatePowerupTimers(deltaSec) {
+            if (doubleShotActive) { doubleShotTimer -= deltaSec; if (doubleShotTimer <= 0) doubleShotActive = false; }
+            if (rapidFireActive) { rapidFireTimer -= deltaSec; if (rapidFireTimer <= 0) { rapidFireActive = false; currentShootCooldown = BASE_SHOOT_COOLDOWN; } else currentShootCooldown = BASE_SHOOT_COOLDOWN / 2; }
+            else currentShootCooldown = BASE_SHOOT_COOLDOWN;
+        }
+        
+        function checkComboTimeout(currentTime) {
+            if (lastKillTime !== 0 && (currentTime - lastKillTime) > COMBO_WINDOW) { comboCounter = 1; lastKillTime = 0; updateUI(); }
+        }
+        
+        function drawWithShake() {
+            let offsetX = 0, offsetY = 0;
+            if (screenShake > 0) {
+                offsetX = (Math.random() - 0.5) * screenShake * 12;
+                offsetY = (Math.random() - 0.5) * screenShake * 8;
+                ctx.save(); ctx.translate(offsetX, offsetY);
+            }
+            drawSceneContent();
+            if (screenShake > 0) ctx.restore();
+        }
+        
+        function drawSceneContent() {
+            ctx.clearRect(0, 0, CW, CH);
+            const grad = ctx.createLinearGradient(0, 0, 0, CH);
+            grad.addColorStop(0, "#03001c"); grad.addColorStop(1, "#0e102f");
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, CW, CH);
+            for (let i=0;i<200;i++){ let sx=(i*173)%CW, sy=(i*293)%CH; ctx.fillStyle=`rgba(255,245,210,0.5)`; ctx.beginPath(); ctx.arc(sx,sy,1.5,0,Math.PI*2); ctx.fill();}
+            for (let b of bullets) { ctx.fillStyle="#ffe570"; ctx.beginPath(); ctx.arc(b.x,b.y,5,0,Math.PI*2); ctx.fill(); }
+            for (let e of enemies) {
+                ctx.fillStyle = e.type==='fast'?"#e05a5a":(e.type==='tank'?"#8b5a2b":(e.type==='zigzag'?"#6a4e9b":"#ce4257"));
+                ctx.beginPath(); ctx.arc(e.x,e.y,ENEMY_RADIUS-1,0,Math.PI*2); ctx.fill();
+                if(e.type==='tank') { ctx.fillStyle="gold"; ctx.font="bold 12px monospace"; ctx.fillText("???", e.x-8, e.y-5); }
+                if(e.type==='zigzag') { ctx.fillStyle="cyan"; ctx.beginPath(); ctx.moveTo(e.x-8,e.y-5); ctx.lineTo(e.x,e.y-12); ctx.lineTo(e.x+8,e.y-5); ctx.fill(); }
+            }
+            for (let p of powerups) { ctx.fillStyle="#facc15"; ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fill(); ctx.fillStyle="black"; ctx.fillText(p.type==='rapid'?"?":(p.type==='double'?"?":(p.type==='shield'?"???":(p.type==='life'?"??":"??"))), p.x-6, p.y+5); }
+            for (let eb of enemyBullets) { ctx.fillStyle="#ff6666"; ctx.beginPath(); ctx.arc(eb.x,eb.y,5,0,Math.PI*2); ctx.fill(); }
+            if (bossActive) { ctx.fillStyle="#8b0000"; ctx.fillRect(boss.x-35, boss.y-25, 70, 50); ctx.fillStyle="#ff4444"; ctx.fillRect(boss.x-30, boss.y-20, 60, 40); ctx.fillStyle="white"; ctx.fillText(`HP: ${boss.hp}`, boss.x-25, boss.y+15); }
+            for (let ex of explosions) { ctx.globalAlpha=ex.life; ctx.fillStyle="#ffaa33"; ctx.beginPath(); ctx.arc(ex.x,ex.y,15*ex.life,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
+            
+            ctx.fillStyle="#5ee0fa"; ctx.beginPath(); ctx.moveTo(playerX, PLAYER_Y-13); ctx.lineTo(playerX-17, PLAYER_Y+5); ctx.lineTo(playerX-7, PLAYER_Y+2); ctx.lineTo(playerX-7, PLAYER_Y+12); ctx.lineTo(playerX, PLAYER_Y+8); ctx.lineTo(playerX+7, PLAYER_Y+12); ctx.lineTo(playerX+7, PLAYER_Y+2); ctx.lineTo(playerX+17, PLAYER_Y+5); ctx.fill();
+            if (laserActive) {
+                ctx.strokeStyle = "#ff00ff"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(playerX, 0); ctx.lineTo(playerX, PLAYER_Y-20); ctx.stroke();
+                ctx.strokeStyle = "white"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(playerX, 0); ctx.lineTo(playerX, PLAYER_Y-20); ctx.stroke();
+            }
+            ctx.fillStyle="#b9faff"; ctx.font="bold 24px monospace"; ctx.fillText(`SCORE ${score}`,24,58);
+            for(let i=0;i<lives;i++){ ctx.fillStyle="#ff6b6b"; ctx.fillText("??",32+i*38,110);}
+            if (laserCooldown>0) { ctx.fillStyle="cyan"; ctx.fillRect(playerX-20, PLAYER_Y-35, 40*(laserCooldown/LASER_COOLDOWN_MAX), 5); }
+            if (!gameActive) { ctx.fillStyle="red"; ctx.font="48px monospace"; ctx.fillText("GAME OVER", CW/2-150, CH/2); }
+            if (paused) { ctx.fillStyle="cyan"; ctx.font="40px monospace"; ctx.fillText("PAUSA", CW/2-70, CH/2); }
+            if (damageFlash>0){ ctx.fillStyle="#ff000044"; ctx.fillRect(0,0,CW,CH); }
+        }
+        
+        function drawScene() { drawWithShake(); }
+        
+        function gameLoop(nowMs){
+            if(!lastFrameTime){ lastFrameTime=nowMs; requestAnimationFrame(gameLoop); drawScene(); return; }
+            let delta=Math.min(0.033, (nowMs-lastFrameTime)/1000);
+            if(delta>0 && gameStarted && !paused) updateGame(delta, nowMs);
+            drawScene();
+            lastFrameTime=nowMs;
+            animationId=requestAnimationFrame(gameLoop);
+        }
+        
+        function handleMouseMove(e){
+            if(!gameStarted || paused) return;
+            const rect=canvas.getBoundingClientRect(); const scaleX=canvas.width/rect.width;
+            let mouseX=(e.clientX-rect.left)*scaleX; mouseX=Math.min(Math.max(mouseX, PLAYER_RADIUS+6), CW-PLAYER_RADIUS-6); playerX=mouseX;
+        }
+        function handleShoot(e){ if(!gameStarted || paused || !gameActive) return; shoot(performance.now()); if(e.type==='keydown' && e.code==='Space') e.preventDefault(); if(e.type==='mousedown') e.preventDefault(); }
+        function handleLaser(e){ 
+            if(!gameStarted || paused || !gameActive) return;
+            if(e.type === 'keydown' && (e.code === 'KeyL')){ shootLaser(performance.now()); e.preventDefault(); }
+            if(e.type === 'mousedown' && e.button === 2){ shootLaser(performance.now()); e.preventDefault(); }
+        }
+        function attachEvents(){
+            canvas.addEventListener('mousemove', handleMouseMove);
+            canvas.addEventListener('mousedown', handleShoot);
+            canvas.addEventListener('contextmenu', e=>e.preventDefault());
+            canvas.addEventListener('mousedown', handleLaser);
+            window.addEventListener('keydown', (e)=>{
+                if(e.code==='Space'){ e.preventDefault(); handleShoot(e);}
+                if(e.code==='KeyL'){ handleLaser(e);}
+                if(e.code==='KeyP'){ togglePause(); e.preventDefault();}
+            });
+        }
+        function togglePause(){ if(!gameStarted || !gameActive) return; paused = !paused; }
+        function startGame(){ gameStarted=true; resetGame(); paused=false; document.getElementById('startOverlay').style.display='none'; lastFrameTime=null; }
+        
+        const overlay=document.createElement('div'); overlay.id='startOverlay'; overlay.className='start-overlay';
+        overlay.innerHTML=`<div class="start-menu"><h1>?? DEFENSOR ESTELAR</h1><p>+10 nuevas funciones: Vida extra, Imán, Láser, Regeneración, Sacudida, Enemigo Zigzag, Enemigo Tanque, Patrón jefe, Medallas, Oleadas</p><button class="start-btn" id="startBtn">COMENZAR JUEGO</button></div>`;
+        document.body.appendChild(overlay);
+        document.getElementById('startBtn').addEventListener('click', startGame);
+        resetBtn.addEventListener('click', ()=>{ if(gameStarted) resetGame(); else startGame(); });
+        attachEvents();
+        resetGame();
+        animationId=requestAnimationFrame(gameLoop);
+        gameStarted=false;
+    })();
+</script>
+</body>
+</html>
