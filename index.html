@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>?? DEFENSOR ESTELAR | 20 FUNCIONES COMPLETAS</title>
+    <title>🔫 DEFENSOR ESTELAR | 20 FUNCIONES</title>
     <style>
         * {
             user-select: none;
@@ -17,7 +17,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Courier New', 'Fira Code', monospace;
+            font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Courier New', monospace;
             margin: 0;
             padding: 20px;
         }
@@ -46,6 +46,7 @@
             width: auto;
             max-width: 100%;
             height: auto;
+            font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', monospace;
         }
 
         .info-panel {
@@ -119,6 +120,7 @@
             gap: 20px;
             flex-wrap: wrap;
             justify-content: center;
+            font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', monospace;
         }
 
         .controls-hint kbd {
@@ -130,54 +132,6 @@
             margin: 0 4px;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.6; text-shadow: 0 0 0 cyan; }
-            100% { opacity: 1; text-shadow: 0 0 6px cyan; }
-        }
-        
-        .start-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.85);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            font-family: monospace;
-            backdrop-filter: blur(6px);
-        }
-        .start-menu {
-            background: #0f172ad9;
-            padding: 40px;
-            border-radius: 48px;
-            text-align: center;
-            border: 2px solid cyan;
-            box-shadow: 0 0 30px cyan;
-            animation: fadeIn 0.5s;
-        }
-        .start-menu h1 {
-            color: #7df9ff;
-            font-size: 3rem;
-            margin: 0 0 10px;
-        }
-        .start-menu p {
-            color: #ddd;
-            font-size: 1.2rem;
-        }
-        .start-btn {
-            background: #2dd4bf;
-            color: black;
-            font-size: 1.8rem;
-            padding: 12px 32px;
-            margin-top: 20px;
-            border: none;
-            border-radius: 60px;
-            font-weight: bold;
-            cursor: pointer;
-        }
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.9);}
             to { opacity: 1; transform: scale(1);}
@@ -191,20 +145,20 @@
 
         <div class="info-panel">
             <div class="stats">
-                <div><label>?? PUNTOS</label> <span id="scoreValue">0</span></div>
-                <div><label>?? VIDAS</label> <span id="livesValue">3</span></div>
-                <div><label>? COMBO</label> <span id="comboValue">x1</span></div>
-                <div><label>??? ESCUDO</label> <span id="shieldValue">0</span></div>
-                <div><label>?? R�CORD</label> <span id="highScoreValue">0</span></div>
-                <div><label>?? MEDALLA</label> <span id="medalValue">-</span></div>
+                <div><label>💥 PUNTOS</label> <span id="scoreValue">0</span></div>
+                <div><label>❤️ VIDAS</label> <span id="livesValue">3</span></div>
+                <div><label>⚡ COMBO</label> <span id="comboValue">x1</span></div>
+                <div><label>🛡️ ESCUDO</label> <span id="shieldValue">0</span></div>
+                <div><label>🏆 RÉCORD</label> <span id="highScoreValue">0</span></div>
+                <div><label>🌟 MEDALLA</label> <span id="medalValue">-</span></div>
             </div>
-            <button id="resetButton">?? REINICIAR</button>
+            <button id="resetButton">🔄 REINICIAR</button>
         </div>
         <div class="controls-hint">
-            <span>??? <kbd>Mouse</kbd> mover | ?? <kbd>Click/Espacio</kbd> disparar</span>
-            <span>? <kbd>L/Click der.</kbd> L�SER (cooldown 4s)</span>
-            <span>? <kbd>Power-ups:</kbd> ?? vida extra | ?? im�n | ?? l�ser temporal</span>
-            <span>?? <kbd>Jefe</kbd> cada 800 pts | ?? <kbd>Oleadas</kbd> +10 enemigos</span>
+            <span>🖱️ <kbd>Mouse</kbd> mover | 🔫 <kbd>Click/Espacio</kbd> disparar</span>
+            <span>⚡ <kbd>L/Click der.</kbd> LÁSER (cooldown 4s)</span>
+            <span>✨ <kbd>Power-ups:</kbd> ♥️ vida extra | 🧲 imán | 🔥 láser temporal</span>
+            <span>💀 <kbd>Jefe</kbd> cada 800 pts | 🌀 <kbd>Oleadas</kbd> +10 enemigos</span>
         </div>
     </div>
 </div>
@@ -239,11 +193,11 @@
             updateMedal();
         }
         function updateMedal() {
-            if (highScore >= 2000) medalSpan.innerText = "?? DIAMANTE";
-            else if (highScore >= 1000) medalSpan.innerText = "?? ORO";
-            else if (highScore >= 500) medalSpan.innerText = "?? PLATA";
-            else if (highScore >= 200) medalSpan.innerText = "?? BRONCE";
-            else medalSpan.innerText = "?? HIERRO";
+            if (highScore >= 2000) medalSpan.innerText = "💎 DIAMANTE";
+            else if (highScore >= 1000) medalSpan.innerText = "🏅 ORO";
+            else if (highScore >= 500) medalSpan.innerText = "🥈 PLATA";
+            else if (highScore >= 200) medalSpan.innerText = "🥉 BRONCE";
+            else medalSpan.innerText = "⚙️ HIERRO";
         }
 
         // ---------- CONSTANTES ----------
@@ -252,13 +206,11 @@
         const BULLET_RADIUS = 6;
         const PLAYER_Y = CH - 48;
         
-        // velocidades
         const ENEMY_SPEED_NORMAL = 155;
         const ENEMY_SPEED_FAST = 235;
         const BULLET_SPEED = 540;
         const ENEMY_BULLET_SPEED = 280;
         
-        // cooldowns
         const BASE_SHOOT_COOLDOWN = 190;
         let currentShootCooldown = BASE_SHOOT_COOLDOWN;
         
@@ -277,7 +229,7 @@
         let lastKillTime = 0;
         const COMBO_WINDOW = 1500;
         
-        // elementos din�micos
+        // elementos dinámicos
         let bullets = [];
         let enemies = [];
         let powerups = [];
@@ -293,17 +245,15 @@
         // niveles y oleadas
         let currentLevel = 1;
         let levelThreshold = 500;
-        let waveCount = 0;
         let enemiesKilledTotal = 0;
         let waveBonusPending = false;
         
-        // l�ser
+        // láser
         let laserCooldown = 0;
         const LASER_COOLDOWN_MAX = 4.0;
         let laserActive = false;
-        let laserLine = { active: false, x: 0, y1: 0, y2: 0 };
         
-        // regeneraci�n de vida
+        // regeneración de vida
         let regenTimer = 0;
         const REGEN_INTERVAL = 20.0;
         
@@ -325,10 +275,9 @@
         
         let lastFrameTime = null;
         let animationId = null;
-        
         let gameStarted = false;
         
-        // ---------- FUNCIONES NUEVAS ----------
+        // ---------- FUNCIONES ----------
         function applyScreenShake(amount) {
             screenShake = Math.min(screenShake + amount, 0.4);
         }
@@ -338,7 +287,6 @@
             if (laserCooldown > 0) return false;
             laserCooldown = LASER_COOLDOWN_MAX;
             laserActive = true;
-            laserLine = { active: true, x: playerX, y1: PLAYER_Y - 20, y2: 0 };
             let hitCount = 0;
             for (let i = 0; i < enemies.length; i++) {
                 const e = enemies[i];
@@ -571,7 +519,7 @@
             }
         }
         
-        // ---------- FUNCIONES EXISTENTES ----------
+        // ---------- FUNCIONES BASE ----------
         function updateUI() {
             scoreSpan.innerText = score;
             livesSpan.innerText = lives;
@@ -753,29 +701,44 @@
             const grad = ctx.createLinearGradient(0, 0, 0, CH);
             grad.addColorStop(0, "#03001c"); grad.addColorStop(1, "#0e102f");
             ctx.fillStyle = grad; ctx.fillRect(0, 0, CW, CH);
+            // estrellas
             for (let i=0;i<200;i++){ let sx=(i*173)%CW, sy=(i*293)%CH; ctx.fillStyle=`rgba(255,245,210,0.5)`; ctx.beginPath(); ctx.arc(sx,sy,1.5,0,Math.PI*2); ctx.fill();}
             for (let b of bullets) { ctx.fillStyle="#ffe570"; ctx.beginPath(); ctx.arc(b.x,b.y,5,0,Math.PI*2); ctx.fill(); }
             for (let e of enemies) {
                 ctx.fillStyle = e.type==='fast'?"#e05a5a":(e.type==='tank'?"#8b5a2b":(e.type==='zigzag'?"#6a4e9b":"#ce4257"));
                 ctx.beginPath(); ctx.arc(e.x,e.y,ENEMY_RADIUS-1,0,Math.PI*2); ctx.fill();
-                if(e.type==='tank') { ctx.fillStyle="gold"; ctx.font="bold 12px monospace"; ctx.fillText("???", e.x-8, e.y-5); }
+                if(e.type==='tank') { ctx.fillStyle="gold"; ctx.font="bold 12px monospace"; ctx.fillText("[T]", e.x-8, e.y-5); }
                 if(e.type==='zigzag') { ctx.fillStyle="cyan"; ctx.beginPath(); ctx.moveTo(e.x-8,e.y-5); ctx.lineTo(e.x,e.y-12); ctx.lineTo(e.x+8,e.y-5); ctx.fill(); }
             }
-            for (let p of powerups) { ctx.fillStyle="#facc15"; ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fill(); ctx.fillStyle="black"; ctx.fillText(p.type==='rapid'?"?":(p.type==='double'?"?":(p.type==='shield'?"???":(p.type==='life'?"??":"??"))), p.x-6, p.y+5); }
+            for (let p of powerups) { 
+                ctx.fillStyle="#facc15"; ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fill(); 
+                ctx.fillStyle="black"; ctx.font="bold 12px monospace";
+                if(p.type==='rapid') ctx.fillText("R", p.x-4, p.y+5);
+                else if(p.type==='double') ctx.fillText("2X", p.x-6, p.y+5);
+                else if(p.type==='shield') ctx.fillText("S", p.x-4, p.y+5);
+                else if(p.type==='life') ctx.fillText("+", p.x-4, p.y+5);
+                else ctx.fillText("M", p.x-4, p.y+5);
+            }
             for (let eb of enemyBullets) { ctx.fillStyle="#ff6666"; ctx.beginPath(); ctx.arc(eb.x,eb.y,5,0,Math.PI*2); ctx.fill(); }
-            if (bossActive) { ctx.fillStyle="#8b0000"; ctx.fillRect(boss.x-35, boss.y-25, 70, 50); ctx.fillStyle="#ff4444"; ctx.fillRect(boss.x-30, boss.y-20, 60, 40); ctx.fillStyle="white"; ctx.fillText(`HP: ${boss.hp}`, boss.x-25, boss.y+15); }
+            if (bossActive) { 
+                ctx.fillStyle="#8b0000"; ctx.fillRect(boss.x-35, boss.y-25, 70, 50); 
+                ctx.fillStyle="#ff4444"; ctx.fillRect(boss.x-30, boss.y-20, 60, 40); 
+                ctx.fillStyle="white"; ctx.font="bold 14px monospace"; ctx.fillText(`HP: ${boss.hp}`, boss.x-25, boss.y+15);
+            }
             for (let ex of explosions) { ctx.globalAlpha=ex.life; ctx.fillStyle="#ffaa33"; ctx.beginPath(); ctx.arc(ex.x,ex.y,15*ex.life,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
             
+            // nave
             ctx.fillStyle="#5ee0fa"; ctx.beginPath(); ctx.moveTo(playerX, PLAYER_Y-13); ctx.lineTo(playerX-17, PLAYER_Y+5); ctx.lineTo(playerX-7, PLAYER_Y+2); ctx.lineTo(playerX-7, PLAYER_Y+12); ctx.lineTo(playerX, PLAYER_Y+8); ctx.lineTo(playerX+7, PLAYER_Y+12); ctx.lineTo(playerX+7, PLAYER_Y+2); ctx.lineTo(playerX+17, PLAYER_Y+5); ctx.fill();
             if (laserActive) {
                 ctx.strokeStyle = "#ff00ff"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(playerX, 0); ctx.lineTo(playerX, PLAYER_Y-20); ctx.stroke();
                 ctx.strokeStyle = "white"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(playerX, 0); ctx.lineTo(playerX, PLAYER_Y-20); ctx.stroke();
             }
+            // HUD
             ctx.fillStyle="#b9faff"; ctx.font="bold 24px monospace"; ctx.fillText(`SCORE ${score}`,24,58);
-            for(let i=0;i<lives;i++){ ctx.fillStyle="#ff6b6b"; ctx.fillText("??",32+i*38,110);}
+            for(let i=0;i<lives;i++){ ctx.fillStyle="#ff6b6b"; ctx.fillText("♥",32+i*38,110); }
             if (laserCooldown>0) { ctx.fillStyle="cyan"; ctx.fillRect(playerX-20, PLAYER_Y-35, 40*(laserCooldown/LASER_COOLDOWN_MAX), 5); }
             if (!gameActive) { ctx.fillStyle="red"; ctx.font="48px monospace"; ctx.fillText("GAME OVER", CW/2-150, CH/2); }
-            if (paused) { ctx.fillStyle="cyan"; ctx.font="40px monospace"; ctx.fillText("PAUSA", CW/2-70, CH/2); }
+            if (paused) { ctx.fillStyle="cyan"; ctx.font="40px monospace"; ctx.fillText("PAUSE", CW/2-70, CH/2); }
             if (damageFlash>0){ ctx.fillStyle="#ff000044"; ctx.fillRect(0,0,CW,CH); }
         }
         
@@ -816,7 +779,7 @@
         function startGame(){ gameStarted=true; resetGame(); paused=false; document.getElementById('startOverlay').style.display='none'; lastFrameTime=null; }
         
         const overlay=document.createElement('div'); overlay.id='startOverlay'; overlay.className='start-overlay';
-        overlay.innerHTML=`<div class="start-menu"><h1>?? DEFENSOR ESTELAR</h1><p>+10 nuevas funciones: Vida extra, Im�n, L�ser, Regeneraci�n, Sacudida, Enemigo Zigzag, Enemigo Tanque, Patr�n jefe, Medallas, Oleadas</p><button class="start-btn" id="startBtn">COMENZAR JUEGO</button></div>`;
+        overlay.innerHTML=`<div class="start-menu"><h1>🚀 DEFENSOR ESTELAR</h1><p>20 funciones: Vida extra, Imán, Láser, Regeneración, Sacudida, Enemigos especiales, Patrón jefe, Medallas, Oleadas</p><button class="start-btn" id="startBtn">COMENZAR JUEGO</button></div>`;
         document.body.appendChild(overlay);
         document.getElementById('startBtn').addEventListener('click', startGame);
         resetBtn.addEventListener('click', ()=>{ if(gameStarted) resetGame(); else startGame(); });
